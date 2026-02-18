@@ -4,7 +4,6 @@
 ![Django](https://img.shields.io/badge/Django-5.2-green?logo=django)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-blue?logo=postgresql)
 ![TailwindCSS](https://img.shields.io/badge/TailwindCSS-3.x-38bdf8?logo=tailwindcss)
-![License](https://img.shields.io/badge/License-MIT-yellow)
 
 Application web complète de gestion académique développée avec Django, dédiée aux universités et filières. Elle couvre l'ensemble du cycle de vie des données étudiantes : inscriptions, unités d'enseignement, notes et bulletins.
 
@@ -116,4 +115,4 @@ gestacad/
 
 ## 📄 Licence
 
-Ce projet est sous licence **MIT** — libre d'utilisation et de modification
+Ce projet est libre d'utilisation et de modification
