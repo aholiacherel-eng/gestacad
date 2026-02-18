@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block title %}Universités{% endblock %}
+{% block page_title %}Gestion des Universités{% endblock %}
+
+{% block content %}
+<div class="flex justify-between items-center mb-6">
+    <p class="text-gray-500 text-sm">{{ universites.count }} université(s) enregistrée(s)</p>
+    <a href="{% url 'universite-create' %}"
+       class="bg-indigo-600 text-white px-5 py-2 rounded-lg text-sm font-medium hover:bg-indigo-700 flex items-center gap-2">
+        <i class="fas fa-plus"></i> Nouvelle université
+    </a>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    {% for universite in universites %}
+    <div class="bg-white rounded-xl shadow-sm p-6 card-hover">
+        <div class="flex items-start justify-between mb-4">
+            <div class="bg-indigo-100 rounded-xl p-3">
+                {% if universite.logo %}
+                <img src="{{ universite.logo.url }}" class="w-10 h-10 object-contain">
+                {% else %}
+                <i class="fas fa-university text-indigo-600 text-2xl"></i>
+                {% endif %}
+            </div>
+            <a href="{% url 'universite-update' universite.pk %}"
+               class="text-gray-400 hover:text-indigo-600">
+                <i class="fas fa-edit"></i>
+            </a>
+        </div>
+        <h3 class="font-bold text-gray-800 text-lg">{{ universite.sigle }}</h3>
+        <p class="text-gray-500 text-sm mt-1">{{ universite.nom }}</p>
+        <p class="text-gray-400 text-xs mt-2">{{ universite.adresse|default:"Adresse non renseignée" }}</p>
+        <div class="mt-4 pt-4 border-t border-gray-100">
+            <p class="text-xs text-gray-400">
+                <i class="fas fa-sitemap mr-1"></i>
+                {{ universite.filieres.count }} filière(s)
+            </p>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-span-3 text-center py-16 text-gray-400">
+        <i class="fas fa-university text-5xl mb-4 block"></i>
+        <p class="text-lg">Aucune université enregistrée</p>
+        <a href="{% url 'universite-create' %}" class="mt-4 inline-block text-indigo-600 hover:underline">
+            Ajouter la première université
+        </a>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

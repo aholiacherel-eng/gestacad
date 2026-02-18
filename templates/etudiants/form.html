@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% block title %}{% if object %}Modifier{% else %}Nouvel{% endif %} étudiant{% endblock %}
+{% block page_title %}{% if object %}Modifier l'étudiant{% else %}Nouvel étudiant{% endif %}{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto">
+    <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+        <div class="bg-gradient-to-r from-indigo-600 to-purple-600 px-6 py-4">
+            <h3 class="text-white font-semibold text-lg">
+                <i class="fas fa-user-graduate mr-2"></i>
+                {% if object %}Modifier : {{ object.nom_complet }}{% else %}Enregistrer un nouvel étudiant{% endif %}
+            </h3>
+        </div>
+        <form method="post" enctype="multipart/form-data" class="p-6">
+            {% csrf_token %}
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                <div class="md:col-span-2">
+                    <p class="text-sm font-semibold text-indigo-600 uppercase tracking-wide mb-4 border-b pb-2">Identité</p>
+                </div>
+
+                {% for field in form %}
+                <div class="{% if field.name == 'adresse' or field.name == 'photo' %}md:col-span-2{% endif %}">
+                    <label class="block text-sm font-medium text-gray-700 mb-1">
+                        {{ field.label }}
+                        {% if field.field.required %}<span class="text-red-500">*</span>{% endif %}
+                    </label>
+                    {% if field.field.widget.input_type == 'select' %}
+                        <select name="{{ field.html_name }}"
+                                class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
+                            {% for val, label in field.field.choices %}
+                            <option value="{{ val }}" {% if field.value|stringformat:"s" == val|stringformat:"s" %}selected{% endif %}>{{ label }}</option>
+                            {% endfor %}
+                        </select>
+                    {% elif field.field.widget.input_type == 'textarea' %}
+                        <textarea name="{{ field.html_name }}" rows="3"
+                                  class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">{{ field.value|default:'' }}</textarea>
+                    {% elif field.field.widget.input_type == 'file' %}
+                        <input type="file" name="{{ field.html_name }}"
+                               class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
+                    {% else %}
+                        <input type="{{ field.field.widget.input_type }}" name="{{ field.html_name }}"
+                               value="{{ field.value|default:'' }}"
+                               class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
+                    {% endif %}
+                    {% if field.errors %}
+                    <p class="text-red-500 text-xs mt-1">{{ field.errors|join:", " }}</p>
+                    {% endif %}
+                </div>
+                {% endfor %}
+
+            </div>
+
+            <div class="flex gap-3 mt-8 pt-6 border-t border-gray-100">
+                <button type="submit"
+                        class="bg-indigo-600 text-white px-8 py-3 rounded-lg font-medium hover:bg-indigo-700 transition">
+                    <i class="fas fa-save mr-2"></i>Enregistrer
+                </button>
+                <a href="{% url 'etudiant-list' %}"
+                   class="bg-gray-100 text-gray-700 px-8 py-3 rounded-lg font-medium hover:bg-gray-200 transition">
+                    Annuler
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

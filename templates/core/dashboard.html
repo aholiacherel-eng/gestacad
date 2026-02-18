@@ -1,0 +1,126 @@
+{% extends 'base.html' %}
+{% block title %}Tableau de bord — GestAcad{% endblock %}
+{% block page_title %}Tableau de bord{% endblock %}
+
+{% block content %}
+
+<!-- Stats Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+    <div class="bg-white rounded-xl shadow-sm p-6 flex items-center gap-4">
+        <div class="bg-indigo-100 rounded-xl p-3">
+            <i class="fas fa-user-graduate text-indigo-600 text-2xl"></i>
+        </div>
+        <div>
+            <p class="text-gray-500 text-sm">Étudiants actifs</p>
+            <p class="text-3xl font-bold text-gray-800">{{ total_etudiants }}</p>
+        </div>
+    </div>
+    <div class="bg-white rounded-xl shadow-sm p-6 flex items-center gap-4">
+        <div class="bg-green-100 rounded-xl p-3">
+            <i class="fas fa-sitemap text-green-600 text-2xl"></i>
+        </div>
+        <div>
+            <p class="text-gray-500 text-sm">Filières</p>
+            <p class="text-3xl font-bold text-gray-800">{{ total_filieres }}</p>
+        </div>
+    </div>
+    <div class="bg-white rounded-xl shadow-sm p-6 flex items-center gap-4">
+        <div class="bg-purple-100 rounded-xl p-3">
+            <i class="fas fa-book text-purple-600 text-2xl"></i>
+        </div>
+        <div>
+            <p class="text-gray-500 text-sm">Unités d'enseignement</p>
+            <p class="text-3xl font-bold text-gray-800">{{ total_ues }}</p>
+        </div>
+    </div>
+    <div class="bg-white rounded-xl shadow-sm p-6 flex items-center gap-4">
+        <div class="bg-orange-100 rounded-xl p-3">
+            <i class="fas fa-clipboard-list text-orange-600 text-2xl"></i>
+        </div>
+        <div>
+            <p class="text-gray-500 text-sm">Notes saisies</p>
+            <p class="text-3xl font-bold text-gray-800">{{ total_notes }}</p>
+        </div>
+    </div>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+    <!-- Graphique -->
+    <div class="lg:col-span-2 bg-white rounded-xl shadow-sm p-6">
+        <h3 class="text-lg font-semibold text-gray-800 mb-4">
+            <i class="fas fa-chart-bar text-indigo-500 mr-2"></i>Aperçu général
+        </h3>
+        <canvas id="statsChart" height="120"></canvas>
+    </div>
+
+    <!-- Étudiants récents -->
+    <div class="bg-white rounded-xl shadow-sm p-6">
+        <h3 class="text-lg font-semibold text-gray-800 mb-4">
+            <i class="fas fa-clock text-indigo-500 mr-2"></i>Dernières inscriptions
+        </h3>
+        <div class="space-y-3">
+            {% for etudiant in etudiants_recents %}
+            <a href="{% url 'etudiant-detail' etudiant.pk %}"
+               class="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 transition">
+                <div class="bg-indigo-100 rounded-full w-9 h-9 flex items-center justify-center flex-shrink-0">
+                    <span class="text-indigo-700 font-bold text-sm">{{ etudiant.nom|first }}{{ etudiant.prenom|first }}</span>
+                </div>
+                <div class="min-w-0">
+                    <p class="font-medium text-gray-800 text-sm truncate">{{ etudiant.nom_complet }}</p>
+                    <p class="text-gray-400 text-xs">{{ etudiant.matricule }}</p>
+                </div>
+            </a>
+            {% empty %}
+            <p class="text-gray-400 text-sm text-center py-4">Aucun étudiant enregistré</p>
+            {% endfor %}
+        </div>
+        <a href="{% url 'etudiant-list' %}"
+           class="mt-4 block text-center text-indigo-600 hover:text-indigo-800 text-sm font-medium">
+            Voir tous les étudiants →
+        </a>
+    </div>
+</div>
+
+<!-- Semestres actifs -->
+{% if semestres_actifs %}
+<div class="mt-6 bg-white rounded-xl shadow-sm p-6">
+    <h3 class="text-lg font-semibold text-gray-800 mb-4">
+        <i class="fas fa-calendar-check text-green-500 mr-2"></i>Semestres en cours
+    </h3>
+    <div class="flex flex-wrap gap-3">
+        {% for semestre in semestres_actifs %}
+        <span class="bg-green-100 text-green-700 px-4 py-2 rounded-full text-sm font-medium">
+            <i class="fas fa-check-circle mr-1"></i>
+            {{ semestre }} — {{ semestre.annee_academique }}
+        </span>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+
+<script>
+const ctx = document.getElementById('statsChart').getContext('2d');
+new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: ['Étudiants', 'Filières', 'UE', 'Notes'],
+        datasets: [{
+            label: 'Total',
+            data: [{{ total_etudiants }}, {{ total_filieres }}, {{ total_ues }}, {{ total_notes }}],
+            backgroundColor: ['#6366f1', '#22c55e', '#a855f7', '#f97316'],
+            borderRadius: 8,
+            borderSkipped: false,
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: { legend: { display: false } },
+        scales: {
+            y: { beginAtZero: true, grid: { color: '#f3f4f6' } },
+            x: { grid: { display: false } }
+        }
+    }
+});
+</script>
+{% endblock %}

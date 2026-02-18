@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block title %}Filières{% endblock %}
+{% block page_title %}Gestion des Filières{% endblock %}
+
+{% block content %}
+<div class="flex justify-between items-center mb-6">
+    <p class="text-gray-500 text-sm">{{ filieres.count }} filière(s)</p>
+    <a href="{% url 'filiere-create' %}"
+       class="bg-indigo-600 text-white px-5 py-2 rounded-lg text-sm font-medium hover:bg-indigo-700 flex items-center gap-2">
+        <i class="fas fa-plus"></i> Nouvelle filière
+    </a>
+</div>
+
+<div class="bg-white rounded-xl shadow-sm overflow-hidden">
+    <table class="w-full text-sm">
+        <thead class="bg-gray-50 border-b">
+            <tr>
+                <th class="px-6 py-4 text-left font-semibold text-gray-600">Code</th>
+                <th class="px-6 py-4 text-left font-semibold text-gray-600">Nom</th>
+                <th class="px-6 py-4 text-left font-semibold text-gray-600">Université</th>
+                <th class="px-6 py-4 text-left font-semibold text-gray-600">Étudiants</th>
+                <th class="px-6 py-4 text-left font-semibold text-gray-600">Actions</th>
+            </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-100">
+            {% for filiere in filieres %}
+            <tr class="hover:bg-gray-50">
+                <td class="px-6 py-4">
+                    <span class="bg-indigo-100 text-indigo-700 px-3 py-1 rounded-full text-xs font-bold">
+                        {{ filiere.code }}
+                    </span>
+                </td>
+                <td class="px-6 py-4 font-medium text-gray-800">{{ filiere.nom }}</td>
+                <td class="px-6 py-4 text-gray-500">{{ filiere.universite.sigle }}</td>
+                <td class="px-6 py-4 text-gray-500">{{ filiere.etudiants.count }}</td>
+                <td class="px-6 py-4">
+                    <a href="{% url 'filiere-update' filiere.pk %}"
+                       class="text-yellow-600 hover:text-yellow-800 p-1">
+                        <i class="fas fa-edit"></i>
+                    </a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="5" class="px-6 py-12 text-center text-gray-400">
+                <i class="fas fa-sitemap text-4xl mb-3 block"></i>Aucune filière enregistrée
+            </td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

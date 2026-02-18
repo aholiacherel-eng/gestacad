@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+{% block title %}Bulletin — {{ etudiant.nom_complet }}{% endblock %}
+{% block page_title %}Bulletin de notes{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto">
+    <div class="flex justify-end mb-4">
+        <a href="{% url 'bulletin-pdf' etudiant.pk semestre.pk %}"
+           class="bg-red-600 text-white px-5 py-2 rounded-lg text-sm hover:bg-red-700 flex items-center gap-2">
+            <i class="fas fa-file-pdf"></i> Télécharger PDF
+        </a>
+    </div>
+
+    <div class="bg-white rounded-xl shadow-sm overflow-hidden" id="bulletin">
+
+        <!-- En-tête -->
+        <div class="bg-gradient-to-r from-indigo-800 to-indigo-600 px-8 py-6 text-white text-center">
+            <h2 class="text-2xl font-bold uppercase tracking-wide">Bulletin de Notes</h2>
+            <p class="text-indigo-200 mt-1">{{ semestre }} — {{ semestre.annee_academique }}</p>
+        </div>
+
+        <!-- Infos étudiant -->
+        <div class="px-8 py-6 border-b bg-gray-50">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
+                <div><p class="text-gray-400 text-xs">Nom & Prénom</p><p class="font-semibold">{{ etudiant.nom_complet }}</p></div>
+                <div><p class="text-gray-400 text-xs">Matricule</p><p class="font-semibold font-mono">{{ etudiant.matricule }}</p></div>
+                <div><p class="text-gray-400 text-xs">Filière</p><p class="font-semibold">{{ etudiant.filiere }}</p></div>
+                <div><p class="text-gray-400 text-xs">Semestre</p><p class="font-semibold">{{ semestre.nom }}</p></div>
+            </div>
+        </div>
+
+        <!-- Notes -->
+        <div class="px-8 py-6">
+            <table class="w-full text-sm">
+                <thead>
+                    <tr class="border-b-2 border-indigo-200">
+                        <th class="py-3 text-left text-gray-600">Code</th>
+                        <th class="py-3 text-left text-gray-600">Unité d'Enseignement</th>
+                        <th class="py-3 text-center text-gray-600">CC</th>
+                        <th class="py-3 text-center text-gray-600">Examen</th>
+                        <th class="py-3 text-center text-gray-600">Note/20</th>
+                        <th class="py-3 text-center text-gray-600">Crédits</th>
+                        <th class="py-3 text-center text-gray-600">Mention</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-100">
+                    {% for note in notes %}
+                    <tr>
+                        <td class="py-3 font-mono text-gray-600">{{ note.ue.code }}</td>
+                        <td class="py-3 text-gray-800">{{ note.ue.intitule }}</td>
+                        <td class="py-3 text-center">{{ note.note_cc|default:"-" }}</td>
+                        <td class="py-3 text-center">{{ note.note_examen|default:"-" }}</td>
+                        <td class="py-3 text-center font-bold
+                            {% if note.is_valide %}text-green-600{% else %}text-red-500{% endif %}">
+                            {{ note.note_finale|default:"-" }}
+                        </td>
+                        <td class="py-3 text-center">
+                            {% if note.is_valide %}{{ note.ue.credits }}{% else %}0{% endif %}/{{ note.ue.credits }}
+                        </td>
+                        <td class="py-3 text-center">
+                            <span class="px-2 py-1 rounded text-xs font-medium
+                                {% if note.is_valide %}bg-green-100 text-green-700{% else %}bg-red-100 text-red-700{% endif %}">
+                                {{ note.mention }}
+                            </span>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Récapitulatif -->
+        <div class="mx-8 mb-8 bg-indigo-50 border border-indigo-200 rounded-xl p-6">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+                <div>
+                    <p class="text-indigo-400 text-xs uppercase">Moyenne générale</p>
+                    <p class="text-4xl font-bold text-indigo-700 mt-1">{{ bulletin.moyenne_generale|default:"-" }}</p>
+                    <p class="text-indigo-400 text-xs">/20</p>
+                </div>
+                <div>
+                    <p class="text-indigo-400 text-xs uppercase">Crédits validés</p>
+                    <p class="text-4xl font-bold text-indigo-700 mt-1">{{ bulletin.credits_valides }}</p>
+                    <p class="text-indigo-400 text-xs">/{{ bulletin.total_credits }}</p>
+                </div>
+                <div>
+                    <p class="text-indigo-400 text-xs uppercase">Rang</p>
+                    <p class="text-4xl font-bold text-indigo-700 mt-1">{{ bulletin.rang|default:"-" }}</p>
+                </div>
+                <div>
+                    <p class="text-indigo-400 text-xs uppercase">Décision</p>
+                    <span class="inline-block mt-2 px-4 py-2 rounded-full text-sm font-bold
+                        {% if bulletin.decision == 'Admis' %}bg-green-100 text-green-700{% else %}bg-red-100 text-red-700{% endif %}">
+                        {{ bulletin.decision }}
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Signatures -->
+        <div class="px-8 pb-8 grid grid-cols-3 gap-8 text-center text-sm text-gray-600">
+            <div><div class="border-t border-gray-300 pt-3 mt-12">Le Chef de Département</div></div>
+            <div><div class="border-t border-gray-300 pt-3 mt-12">Le Directeur des Études</div></div>
+            <div><div class="border-t border-gray-300 pt-3 mt-12">Le Responsable Scolarité</div></div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

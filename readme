@@ -1,0 +1,40 @@
+# 🎓 GestAcad — Système de Gestion Académique
+
+Application web complète de gestion académique développée avec Django & MySQL.
+
+## 🚀 Fonctionnalités
+- Gestion des universités, filières, semestres et UE
+- Gestion complète des étudiants (CRUD)
+- Saisie et calcul automatique des notes (CC 40% / Examen 60%)
+- Génération de bulletins avec rang, moyenne et décision
+- Tableau de bord avec statistiques et graphiques
+- Authentification sécurisée avec gestion des rôles
+- Export PDF des bulletins
+
+## 🛠️ Stack technique
+- **Backend** : Python 3.11 · Django 4.2
+- **Base de données** : MySQL
+- **Frontend** : Tailwind CSS · Alpine.js · Chart.js
+- **PDF** : WeasyPrint
+
+## ⚙️ Installation
+```bash
+git clone https://github.com/tonpseudo/gestacad.git
+cd gestacad
+python -m venv venv
+venv\Scripts\activate  # Windows
+pip install -r requirements.txt
+# Configurer settings.py avec vos identifiants MySQL
+python manage.py migrate
+python manage.py createsuperuser
+python manage.py runserver
+```
+
+## 📸 Screenshots
+*(Ajouter des captures d'écran ici)*
+
+## 👨‍💻 Auteur
+ADJI AHOLIA WILFRIED CHEREL — https://github.com/aholiacherel-eng
+
+Super utilisateur : admin
+mot de passe : admin123

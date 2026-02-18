@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Supprimer{% endblock %}
+{% block page_title %}Confirmation de suppression{% endblock %}
+{% block content %}
+<div class="max-w-md mx-auto bg-white rounded-xl shadow-sm p-8 text-center">
+    <div class="bg-red-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+        <i class="fas fa-exclamation-triangle text-red-500 text-2xl"></i>
+    </div>
+    <h3 class="text-xl font-bold text-gray-800 mb-2">Confirmer la suppression</h3>
+    <p class="text-gray-500 mb-6">Voulez-vous vraiment supprimer <strong>{{ object.nom_complet }}</strong> ? Cette action est irréversible.</p>
+    <form method="post" class="flex gap-3 justify-center">
+        {% csrf_token %}
+        <button type="submit" class="bg-red-600 text-white px-6 py-2 rounded-lg hover:bg-red-700">Supprimer</button>
+        <a href="{% url 'etudiant-list' %}" class="bg-gray-100 text-gray-700 px-6 py-2 rounded-lg hover:bg-gray-200">Annuler</a>
+    </form>
+</div>
+{% endblock %}

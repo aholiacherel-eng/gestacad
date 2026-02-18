@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% block title %}Unités d'Enseignement{% endblock %}
+{% block page_title %}Unités d'Enseignement{% endblock %}
+
+{% block content %}
+<div class="flex justify-between items-center mb-6">
+    <p class="text-gray-500 text-sm">{{ ues.count }} UE enregistrée(s)</p>
+    <a href="{% url 'ue-create' %}"
+       class="bg-indigo-600 text-white px-5 py-2 rounded-lg text-sm font-medium hover:bg-indigo-700 flex items-center gap-2">
+        <i class="fas fa-plus"></i> Nouvelle UE
+    </a>
+</div>
+
+<div class="bg-white rounded-xl shadow-sm overflow-hidden">
+    <table class="w-full text-sm">
+        <thead class="bg-gray-50 border-b">
+            <tr>
+                <th class="px-6 py-4 text-left font-semibold text-gray-600">Code</th>
+                <th class="px-6 py-4 text-left font-semibold text-gray-600">Intitulé</th>
+                <th class="px-6 py-4 text-left font-semibold text-gray-600">Semestre</th>
+                <th class="px-6 py-4 text-center font-semibold text-gray-600">Crédits</th>
+                <th class="px-6 py-4 text-center font-semibold text-gray-600">Coef.</th>
+                <th class="px-6 py-4 text-left font-semibold text-gray-600">Enseignant</th>
+                <th class="px-6 py-4 text-left font-semibold text-gray-600">Actions</th>
+            </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-100">
+            {% for ue in ues %}
+            <tr class="hover:bg-gray-50">
+                <td class="px-6 py-4">
+                    <span class="bg-purple-100 text-purple-700 px-3 py-1 rounded-full text-xs font-bold">
+                        {{ ue.code }}
+                    </span>
+                </td>
+                <td class="px-6 py-4 font-medium text-gray-800">{{ ue.intitule }}</td>
+                <td class="px-6 py-4 text-gray-500">{{ ue.semestre }}</td>
+                <td class="px-6 py-4 text-center text-gray-600">{{ ue.credits }}</td>
+                <td class="px-6 py-4 text-center text-gray-600">{{ ue.coefficient }}</td>
+                <td class="px-6 py-4 text-gray-500">{{ ue.enseignant|default:"-" }}</td>
+                <td class="px-6 py-4">
+                    <a href="{% url 'ue-update' ue.pk %}"
+                       class="text-yellow-600 hover:text-yellow-800 p-1">
+                        <i class="fas fa-edit"></i>
+                    </a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="7" class="px-6 py-12 text-center text-gray-400">
+                <i class="fas fa-book text-4xl mb-3 block"></i>Aucune UE enregistrée
+            </td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
